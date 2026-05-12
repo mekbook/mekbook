@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEB Market - ร้านอีบุ๊กอันดับ 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Sarabun',sans-serif;background:#f0f0f0;font-size:14px;color:#212121;}
+:root{--red:#e53935;--red-dark:#c62828;--red-deeper:#b71c1c;--yellow:#ffd600;--white:#fff;--gray:#f5f5f5;--gray2:#eeeeee;--gray3:#e0e0e0;--gray4:#9e9e9e;--text:#212121;--text2:#616161;--text3:#9e9e9e;--green:#2e7d32;--purple:#6a1b9a;--orange:#e65100;}
+
+/* LAYOUT */
+#app{min-height:100vh;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* HEADER */
+.hdr{background:var(--red);height:56px;display:flex;align-items:center;padding:0 16px;gap:12px;position:sticky;top:0;z-index:200;}
+.hdr-logo{color:#fff;font-size:24px;font-weight:700;font-family:Georgia,serif;cursor:pointer;flex-shrink:0;}
+.hdr-logo span{color:var(--yellow);}
+.hdr-search{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;height:36px;max-width:500px;}
+.hdr-search input{flex:1;border:none;outline:none;padding:0 14px;font-family:'Sarabun',sans-serif;font-size:13px;}
+.hdr-search button{background:var(--red-dark);border:none;color:#fff;padding:0 16px;cursor:pointer;font-size:16px;transition:background .15s;}
+.hdr-search button:hover{background:var(--red-deeper);}
+.hdr-actions{display:flex;align-items:center;gap:4px;margin-left:auto;}
+.hdr-btn{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;cursor:pointer;padding:4px 10px;border-radius:6px;transition:background .15s;border:none;background:none;font-family:'Sarabun',sans-serif;position:relative;}
+.hdr-btn:hover{background:rgba(0,0,0,.15);}
+.hdr-btn i{font-size:20px;}
+.hdr-btn span{font-size:11px;}
+.cart-badge{position:absolute;top:2px;right:6px;background:var(--yellow);color:var(--red-deeper);font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+/* NAV */
+.nav{background:var(--red-dark);display:flex;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.12);}
+.nav a{color:rgba(255,255,255,.88);font-size:13px;padding:9px 18px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;font-weight:500;}
+.nav a:hover{background:rgba(0,0,0,.12);}
+.nav a.active{color:var(--yellow);border-bottom-color:var(--yellow);}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:16px 12px;}
+
+/* HERO BANNER */
+.hero{background:var(--red);border-radius:10px;padding:32px 28px;color:#fff;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;}
+.hero-bg{position:absolute;right:-20px;top:-20px;font-size:140px;opacity:.07;}
+.hero h1{font-size:26px;font-weight:700;margin-bottom:8px;line-height:1.3;}
+.hero p{font-size:14px;opacity:.88;margin-bottom:16px;}
+.hero-btns{display:flex;gap:10px;}
+.btn-yellow{background:var(--yellow);color:var(--red-deeper);border:none;padding:9px 22px;border-radius:24px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Sarabun',sans-serif;transition:opacity .15s;}
+.btn-yellow:hover{opacity:.88;}
+.btn-outline-white{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);padding:9px 22px;border-radius:24px;font-weight:600;font-size:13px;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .15s;}
+.btn-outline-white:hover{background:rgba(255,255,255,.1);}
+
+/* CATEGORY PILLS */
+.cat-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px;padding-bottom:4px;}
+.cat-pill{background:#fff;border:1.5px solid var(--gray3);border-radius:24px;padding:7px 18px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;color:var(--text2);transition:all .15s;}
+.cat-pill:hover{border-color:var(--red);color:var(--red);}
+.cat-pill.active{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* SECTION */
+.section{margin-bottom:24px;}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.section-title{font-size:16px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;}
+.section-title .bar{width:4px;height:20px;background:var(--red);border-radius:2px;}
+.see-all{color:var(--red);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;}
+.see-all:hover{text-decoration:underline;}
+
+/* BOOK GRID */
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;}
+.book-card{background:#fff;border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s;border:0.5px solid var(--gray3);}
+.book-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.14);}
+.book-cover{width:100%;padding-top:140%;position:relative;}
+.book-cover-inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;}
+.book-badge{position:absolute;top:7px;right:7px;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;}
+.badge-hot{background:#ff6f00;color:#fff;}
+.badge-new{background:var(--red);color:#fff;}
+.badge-free{background:var(--green);color:#fff;}
+.badge-sale{background:var(--purple);color:#fff;}
+.book-info{padding:8px 9px 10px;}
+.book-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-bottom:3px;}
+.book-author{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;}
+.book-price{font-size:13px;font-weight:700;color:var(--red);}
+.book-price.free{color:var(--green);}
+.book-price.strike{text-decoration:line-through;color:var(--text3);font-size:11px;font-weight:400;}
+
+/* PROMO BANNER */
+.promo-banner{border-radius:10px;padding:18px 22px;color:#fff;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.promo-banner.purple{background:#6a1b9a;}
+.promo-banner.orange{background:#bf360c;}
+.promo-banner h3{font-size:16px;font-weight:700;margin-bottom:4px;}
+.promo-banner p{font-size:13px;opacity:.85;}
+.promo-btn{background:var(--yellow);color:#4a148c;border:none;border-radius:24px;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;white-space:nowrap;transition:opacity .15s;}
+.promo-btn.orange-btn{color:var(--red-deeper);}
+.promo-btn:hover{opacity:.88;}
+
+/* MODAL OVERLAY */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:440px;overflow:hidden;}
+.modal-hdr{background:var(--red);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;color:#fff;}
+.modal-hdr h2{font-size:17px;font-weight:700;}
+.modal-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;}
+.modal-body{padding:24px 22px;}
+.social-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:8px;border:1.5px solid var(--gray3);background:#fff;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;font-family:'Sarabun',sans-serif;transition:background .15s;}
+.social-btn:hover{background:var(--gray2);}
+.social-btn .icon{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;}
+.fb-icon{background:#1877f2;}
+.line-icon{background:#06c755;}
+.google-icon{background:#fff;border:1px solid var(--gray3);color:var(--red);}
+.apple-icon{background:#000;}
+.divider{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text3);font-size:13px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--gray3);}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--text2);}
+.form-group input{width:100%;height:40px;border:1.5px solid var(--gray3);border-radius:8px;padding:0 14px;font-size:14px;font-family:'Sarabun',sans-serif;outline:none;transition:border .15s;}
+.form-group input:focus{border-color:var(--red);}
+.btn-red{width:100%;background:var(--red);color:#fff;border:none;border-radius:8px;height:42px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:background .15s;}
+.btn-red:hover{background:var(--red-dark);}
+.modal-footer-link{text-align:center;margin-top:14px;font-size:13px;color:var(--text3);}
+.modal-footer-link a{color:var(--red);cursor:pointer;font-weight:600;}
+
+/* CART MODAL */
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray3);}
+.cart-cover{width:52px;height:72px;border-radius:6px;flex-shrink:0;}
+.cart-info{flex:1;}
+.cart-title{font-size:13px;font-weight:600;margin-bottom:3px;}
+.cart-author{font-size:12px;color:var(--text3);margin-bottom:6px;}
+.cart-price{font-size:14px;font-weight:700;color:var(--red);}
+.cart-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:4px;}
+.cart-remove:hover{color:var(--red);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-weight:700;font-size:16px;}
+
+/* PRODUCT PAGE */
+.product-layout{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-bottom:24px;}
+.product-cover{width:100%;border-radius:10px;aspect-ratio:2/3;position:relative;}
+.product-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+.btn-buy{background:var(--red);color:#fff;border:none;border-radius:8px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-buy:hover{background:var(--red-dark);}
+.btn-cart-add{background:#fff;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:11px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-cart-add:hover{background:#fff5f5;}
+.btn-sample{background:#fff;color:var(--text2);border:1.5px solid var(--gray3);border-radius:8px;padding:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-sample:hover{background:var(--gray2);}
+.product-title{font-size:22px;font-weight:700;line-height:1.35;margin-bottom:8px;}
+.product-author{font-size:15px;color:var(--red);font-weight:600;margin-bottom:6px;cursor:pointer;}
+.product-author:hover{text-decoration:underline;}
+.product-publisher{font-size:13px;color:var(--text3);margin-bottom:12px;}
+.stars{display:flex;align-items:center;gap:6px;margin-bottom:12px;}
+.star-icon{color:#ffc107;font-size:16px;}
+.rating-count{font-size:13px;color:var(--text3);}
+.product-price-block{background:var(--gray);border-radius:8px;padding:12px 16px;margin-bottom:14px;}
+.product-price-old{font-size:13px;color:var(--text3);text-decoration:line-through;}
+.product-price-now{font-size:26px;font-weight:700;color:var(--red);}
+.product-discount{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:8px;}
+.product-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.meta-tag{background:var(--gray2);color:var(--text2);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500;}
+.product-tabs{display:flex;border-bottom:2px solid var(--gray3);margin-bottom:16px;}
+.product-tab{padding:10px 20px;cursor:pointer;font-weight:600;font-size:14px;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;}
+.product-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.product-desc{font-size:14px;line-height:1.8;color:var(--text2);}
+.review-card{background:#fff;border-radius:8px;border:0.5px solid var(--gray3);padding:14px;margin-bottom:10px;}
+.review-user{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.review-avatar{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;}
+.review-name{font-weight:600;font-size:13px;}
+.review-date{font-size:12px;color:var(--text3);}
+.review-text{font-size:13px;color:var(--text2);line-height:1.6;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:900;display:flex;flex-direction:column;gap:8px;}
+.toast{background:#323232;color:#fff;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:slideIn .25s ease;}
+.toast.success{background:#1b5e20;}
+.toast.warning{background:#e65100;}
+@keyframes slideIn{from{transform:translateX(60px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+/* SEARCH PAGE */
+.search-layout{display:grid;grid-template-columns:220px 1fr;gap:18px;}
+.filter-panel{background:#fff;border-radius:10px;padding:16px;border:0.5px solid var(--gray3);height:fit-content;}
+.filter-title{font-size:14px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--gray3);}
+.filter-group{margin-bottom:16px;}
+.filter-group-title{font-size:13px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+.filter-option{display:flex;align-items:center;gap:8px;margin-bottom:6px;cursor:pointer;}
+.filter-option input{accent-color:var(--red);}
+.filter-option label{font-size:13px;cursor:pointer;}
+.price-range{width:100%;accent-color:var(--red);}
+.search-results-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.result-count{font-size:13px;color:var(--text3);}
+.sort-select{border:1.5px solid var(--gray3);border-radius:6px;padding:7px 12px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;cursor:pointer;}
+
+/* READER PAGE */
+.reader-toolbar{background:#2c2c2c;display:flex;align-items:center;padding:0 16px;height:50px;gap:12px;}
+.reader-toolbar button{background:none;border:none;color:#ccc;font-size:20px;cursor:pointer;padding:6px;border-radius:4px;transition:all .15s;}
+.reader-toolbar button:hover{background:rgba(255,255,255,.1);color:#fff;}
+.reader-title{color:#fff;font-size:14px;font-weight:600;flex:1;text-align:center;}
+.reader-settings{display:flex;align-items:center;gap:16px;margin-left:auto;}
+.reader-content{max-width:700px;margin:0 auto;padding:40px 24px;background:#fff;min-height:600px;font-size:18px;line-height:2;color:#212121;}
+.reader-content.dark{background:#1a1a2e;color:#e0e0e0;}
+.reader-content.sepia{background:#f8f0e3;color:#5c4033;}
+.reader-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#fff;border-top:1px solid var(--gray3);}
+.reader-nav.dark{background:#1a1a2e;border-color:#333;}
+.page-indicator{font-size:13px;color:var(--text3);}
+.reader-wrapper{background:#f0f0f0;}
+
+/* USER LIBRARY */
+.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.lib-book{background:#fff;border-radius:8px;overflow:hidden;border:0.5px solid var(--gray3);}
+.lib-cover{width:100%;padding-top:133%;position:relative;}
+.lib-progress{height:4px;background:var(--gray3);}
+.lib-progress-bar{height:100%;background:var(--red);transition:width .3s;}
+.lib-info{padding:8px 10px;}
+.lib-title{font-size:12px;font-weight:600;margin-bottom:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.lib-percent{font-size:11px;color:var(--text3);}
+.lib-continue{width:100%;background:var(--red);color:#fff;border:none;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Sarabun',sans-serif;transition:background .15s;}
+.lib-continue:hover{background:var(--red-dark);}
+
+/* PROFILE */
+.profile-card{background:#fff;border-radius:10px;border:0.5px solid var(--gray3);overflow:hidden;margin-bottom:16px;}
+.profile-banner{background:var(--red);height:80px;}
+.profile-body{padding:0 20px 20px;}
+.profile-avatar{width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid #fff;margin-top:-36px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--red);}
+.profile-name{font-size:18px;font-weight:700;margin:10px 0 4px;}
+.profile-email{font-size:13px;color:var(--text3);}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;}
+.stat-box{background:var(--gray);border-radius:8px;padding:12px;text-align:center;}
+.stat-num{font-size:22px;font-weight:700;color:var(--red);}
+.stat-label{font-size:12px;color:var(--text3);}
+.menu-list{background:#fff;border-radius:10px;border:0.5px solid var(--gray3);overflow:hidden;}
+.menu-item{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:0.5px solid var(--gray2);cursor:pointer;transition:background .15s;}
+.menu-item:last-child{border-bottom:none;}
+.menu-item:hover{background:var(--gray);}
+.menu-item i{font-size:20px;color:var(--red);}
+.menu-item-text{flex:1;font-size:14px;font-weight:500;}
+.menu-item-arrow{color:var(--text3);}
+
+/* COIN */
+.coin-balance{background:var(--red);border-radius:10px;padding:20px;color:#fff;margin-bottom:16px;text-align:center;}
+.coin-amount{font-size:40px;font-weight:700;}
+.coin-label{font-size:14px;opacity:.85;}
+.coin-packages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.coin-pkg{background:#fff;border-radius:10px;border:2px solid var(--gray3);padding:16px;text-align:center;cursor:pointer;transition:all .15s;}
+.coin-pkg:hover,.coin-pkg.selected{border-color:var(--red);background:#fff5f5;}
+.coin-pkg-coins{font-size:24px;font-weight:700;color:var(--red);}
+.coin-pkg-price{font-size:14px;color:var(--text3);margin-top:4px;}
+.coin-pkg-bonus{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;margin-top:6px;}
+
+/* NOTIFICATION */
+.notif-item{display:flex;gap:12px;padding:14px 0;border-bottom:0.5px solid var(--gray3);cursor:pointer;}
+.notif-item:hover{background:var(--gray);}
+.notif-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;}
+.notif-icon.red{background:#ffebee;color:var(--red);}
+.notif-icon.green{background:#e8f5e9;color:var(--green);}
+.notif-icon.purple{background:#f3e5f5;color:var(--purple);}
+.notif-text{flex:1;}
+.notif-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+.notif-desc{font-size:12px;color:var(--text3);}
+.notif-time{font-size:11px;color:var(--text3);margin-top:3px;}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px;}
+
+/* WISHLIST TAG */
+.wishlist-btn{background:none;border:none;cursor:pointer;font-size:20px;color:var(--text3);padding:4px;transition:color .15s;}
+.wishlist-btn.active{color:#e91e63;}
+.wishlist-btn:hover{color:#e91e63;}
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);margin-bottom:16px;}
+.breadcrumb span{cursor:pointer;transition:color .15s;}
+.breadcrumb span:hover{color:var(--red);}
+.breadcrumb-sep{color:var(--gray3);}
+
+/* RESPONSIVE TABS */
+.tab-bar{display:flex;background:#fff;border-top:0.5px solid var(--gray3);position:sticky;bottom:0;z-index:100;}
+.tab-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;font-size:11px;color:var(--text3);border:none;background:none;font-family:'Sarabun',sans-serif;transition:color .15s;}
+.tab-item i{font-size:22px;}
+.tab-item.active{color:var(--red);}
+
+/* PUBLISHER DASHBOARD */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.dash-stat{background:#fff;border-radius:10px;border:0.5px solid var(--gray3);padding:16px;}
+.dash-stat-label{font-size:12px;color:var(--text3);margin-bottom:6px;}
+.dash-stat-val{font-size:24px;font-weight:700;color:var(--text);}
+.dash-stat-sub{font-size:12px;color:var(--green);margin-top:2px;}
+.dash-book-row{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:8px;border:0.5px solid var(--gray3);margin-bottom:8px;}
+.dash-book-cover{width:40px;height:56px;border-radius:4px;flex-shrink:0;}
+.dash-book-info{flex:1;}
+.dash-book-title{font-size:13px;font-weight:600;margin-bottom:2px;}
+.dash-book-stats{font-size:12px;color:var(--text3);}
+.dash-book-revenue{font-size:14px;font-weight:700;color:var(--green);white-space:nowrap;}
+
+/* SEARCH HIGHLIGHT */
+.search-active .hdr-search{box-shadow:0 0 0 3px rgba(229,57,53,.3);}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.page.active{animation:fadeIn .2s ease;}
+
+/* UTIL */
+.flex{display:flex;} .gap8{gap:8px;} .items-center{align-items:center;}
+.w-full{width:100%;} .text-red{color:var(--red);} .text-sm{font-size:13px;}
+.mt8{margin-top:8px;} .mb8{margin-bottom:8px;} .font-bold{font-weight:700;}
+.bg-white{background:#fff;} .rounded{border-radius:8px;} .p16{padding:16px;}
+.border{border:0.5px solid var(--gray3);}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- HEADER (persistent) -->
+<div class="hdr" id="main-header">
+  <div class="hdr-logo" onclick="goPage('home')">me<span>b</span></div>
+  <div class="hdr-search">
+    <input type="text" id="search-input" placeholder="ค้นหาหนังสือ นิยาย นิตยสาร ผู้เขียน..." onkeydown="handleSearch(event)">
+    <button onclick="doSearch()"><i class="ti ti-search"></i></button>
+  </div>
+  <div class="hdr-actions">
+    <button class="hdr-btn" onclick="goPage('notification')" title="การแจ้งเตือน">
+      <i class="ti ti-bell"></i><span>แจ้งเตือน</span>
+      <div class="cart-badge" id="notif-badge">3</div>
+    </button>
+    <button class="hdr-btn" onclick="goPage('wishlist')" title="รายการโปรด">
+      <i class="ti ti-heart"></i><span>Wishlist</span>
+    </button>
+    <button class="hdr-btn" onclick="openCartModal()" title="ตะกร้า">
+      <i class="ti ti-shopping-cart"></i><span>ตะกร้า</span>
+      <div class="cart-badge" id="cart-badge">0</div>
+    </button>
+    <button class="hdr-btn" onclick="goPage('profile')" title="บัญชี">
+      <i class="ti ti-user"></i><span>บัญชี</span>
+    </button>
+  </div>
+</div>
+
+<!-- NAV BAR -->
+<div class="nav" id="main-nav">
+  <a class="active" onclick="navClick(this,'home')">หน้าแรก</a>
+  <a onclick="navClick(this,'search?q=bestseller')">ขายดี</a>
+  <a onclick="navClick(this,'search?q=new')">มาใหม่</a>
+  <a onclick="navClick(this,'search?q=promotion')">โปรโมชัน</a>
+  <a onclick="navClick(this,'search?q=free')">ฟรีกระจาย</a>
+  <a onclick="navClick(this,'search?q=novel')">นิยาย</a>
+  <a onclick="navClick(this,'search?q=cartoon')">การ์ตูน</a>
+  <a onclick="navClick(this,'search?q=textbook')">หนังสือเรียน</a>
+  <a onclick="navClick(this,'search?q=magazine')">นิตยสาร</a>
+  <a onclick="navClick(this,'publisher')">สำหรับนักเขียน</a>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div class="page active" id="page-home">
+<div class="main">
+  <div class="hero">
+    <div style="position:relative;z-index:1;">
+      <h1>📚 อีบุ๊กดีมีให้เลือก<br>นับล้านเล่ม</h1>
+      <p>ร้านอีบุ๊กอันดับ 1 ของไทย · หนังสือดี นิยายสนุก ฟรีเพียบ</p>
+      <div class="hero-btns">
+        <button class="btn-yellow" onclick="goPage('search')">ค้นหาหนังสือ</button>
+        <button class="btn-outline-white" onclick="openLoginModal()">เข้าสู่ระบบ</button>
+      </div>
+    </div>
+    <div class="hero-bg">📖</div>
+  </div>
+
+  <div class="cat-pills" id="cat-pills">
+    <div class="cat-pill active" onclick="filterCat(this,'ทั้งหมด')">ทั้งหมด</div>
+    <div class="cat-pill" onclick="filterCat(this,'นิยายรัก')">นิยายรัก</div>
+    <div class="cat-pill" onclick="filterCat(this,'สืบสวน')">สืบสวน</div>
+    <div class="cat-pill" onclick="filterCat(this,'แฟนตาซี')">แฟนตาซี</div>
+    <div class="cat-pill" onclick="filterCat(this,'การ์ตูน')">การ์ตูน</div>
+    <div class="cat-pill" onclick="filterCat(this,'บริหาร')">บริหาร</div>
+    <div class="cat-pill" onclick="filterCat(this,'พัฒนาตนเอง')">พัฒนาตนเอง</div>
+    <div class="cat-pill" onclick="filterCat(this,'นิตยสาร')">นิตยสาร</div>
+    <div class="cat-pill" onclick="filterCat(this,'สุขภาพ')">สุขภาพ</div>
+    <div class="cat-pill" onclick="filterCat(this,'ท่องเที่ยว')">ท่องเที่ยว</div>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="section-title"><span class="bar"></span>ขายดีประจำสัปดาห์ 🔥</div>
+      <div class="see-all" onclick="goPage('search')">ดูทั้งหมด <i class="ti ti-arrow-right" style="font-size:14px;"></i></div>
+    </div>
+    <div class="book-grid" id="grid-bestseller"></div>
+  </div>
+
+  <div class="promo-banner purple">
+    <div>
+      <h3>🎁 บุฟเฟต์อีบุ๊ก รายเดือน</h3>
+      <p>อ่านไม่อั้น หนังสือพรีเมียมนับพัน เพียง 79 บาท/เดือน</p>
+    </div>
+    <button class="promo-btn" onclick="showToast('สมัครบุฟเฟต์สำเร็จ! 🎉','success')">สมัครเลย</button>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="section-title"><span class="bar"></span>มาใหม่ ✨</div>
+      <div class="see-all" onclick="goPage('search')">ดูทั้งหมด <i class="ti ti-arrow-right" style="font-size:14px;"></i></div>
+    </div>
+    <div class="book-grid" id="grid-new"></div>
+  </div>
+
+  <div class="promo-banner orange">
+    <div>
+      <h3>⚡ Flash Sale วันนี้เท่านั้น!</h3>
+      <p>ลดสูงสุด 70% คัดเฉพาะเล่มดัง เวลาจำกัด</p>
+    </div>
+    <button class="promo-btn orange-btn" onclick="goPage('search')">ดูโปรโมชัน</button>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="section-title"><span class="bar"></span>ฟรีกระจาย 🎉</div>
+      <div class="see-all" onclick="goPage('search')">ดูทั้งหมด <i class="ti ti-arrow-right" style="font-size:14px;"></i></div>
+    </div>
+    <div class="book-grid" id="grid-free"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-hdr">
+      <div class="section-title"><span class="bar"></span>ฮิตขึ้นหิ้ง 🏆</div>
+      <div class="see-all" onclick="goPage('search')">ดูทั้งหมด <i class="ti ti-arrow-right" style="font-size:14px;"></i></div>
+    </div>
+    <div class="book-grid" id="grid-hof"></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== SEARCH PAGE ===== -->
+<div class="page" id="page-search">
+<div class="main">
+  <div style="background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:16px;border:0.5px solid var(--gray3);display:flex;gap:10px;align-items:center;">
+    <i class="ti ti-search" style="font-size:18px;color:var(--text3);"></i>
+    <input type="text" id="search-page-input" placeholder="ค้นหาหนังสือ..." style="flex:1;border:none;outline:none;font-size:15px;font-family:'Sarabun',sans-serif;" oninput="liveSearch(this.value)">
+    <button onclick="clearSearch()" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="search-layout">
+    <div class="filter-panel">
+      <div class="filter-title">กรองผลลัพธ์</div>
+      <div class="filter-group">
+        <div class="filter-group-title">ประเภท</div>
+        <div class="filter-option"><input type="checkbox" id="f-novel" checked onchange="applyFilters()"><label for="f-novel">นิยาย</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-cartoon" checked onchange="applyFilters()"><label for="f-cartoon">การ์ตูน</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-general" checked onchange="applyFilters()"><label for="f-general">อีบุ๊กทั่วไป</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-magazine" checked onchange="applyFilters()"><label for="f-magazine">นิตยสาร</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-audio" onchange="applyFilters()"><label for="f-audio">หนังสือเสียง</label></div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">ราคาสูงสุด (บาท)</div>
+        <input type="range" class="price-range" id="price-range" min="0" max="500" value="500" step="10" oninput="updatePriceFilter(this.value)">
+        <div style="font-size:13px;color:var(--text2);margin-top:4px;">ไม่เกิน <b id="price-display">500</b> บาท</div>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">เรียงโดย</div>
+        <select class="sort-select" style="width:100%;" onchange="applyFilters()">
+          <option>ขายดี</option>
+          <option>มาใหม่</option>
+          <option>ราคา: น้อย→มาก</option>
+          <option>ราคา: มาก→น้อย</option>
+          <option>คะแนนรีวิว</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-group-title">สถานะ</div>
+        <div class="filter-option"><input type="checkbox" id="f-free" onchange="applyFilters()"><label for="f-free">ฟรีเท่านั้น</label></div>
+        <div class="filter-option"><input type="checkbox" id="f-promo" onchange="applyFilters()"><label for="f-promo">มีโปรโมชัน</label></div>
+      </div>
+    </div>
+    <div>
+      <div class="search-results-hdr">
+        <div class="result-count" id="result-count">พบ 24 รายการ</div>
+      </div>
+      <div class="book-grid" id="grid-search"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== PRODUCT PAGE ===== -->
+<div class="page" id="page-product">
+<div class="main">
+  <div class="breadcrumb">
+    <span onclick="goPage('home')">หน้าแรก</span>
+    <span class="breadcrumb-sep">/</span>
+    <span onclick="goPage('search')">นิยาย</span>
+    <span class="breadcrumb-sep">/</span>
+    <span id="breadcrumb-title" style="color:var(--text2);">ชื่อหนังสือ</span>
+  </div>
+  <div class="product-layout">
+    <div>
+      <div class="product-cover" id="product-cover-el" style="border-radius:10px;overflow:hidden;"></div>
+      <div class="product-actions">
+        <button class="btn-buy" onclick="buyBook()"><i class="ti ti-credit-card"></i> ซื้อเลย</button>
+        <button class="btn-cart-add" onclick="addToCartFromProduct()"><i class="ti ti-shopping-cart"></i> เพิ่มลงตะกร้า</button>
+        <button class="btn-sample" onclick="readSample()"><i class="ti ti-eye"></i> อ่านตัวอย่าง</button>
+        <div style="display:flex;gap:8px;">
+          <button class="wishlist-btn" id="product-wishlist-btn" onclick="toggleProductWishlist(this)" style="flex:1;border:1.5px solid var(--gray3);border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--text2);font-family:'Sarabun',sans-serif;background:#fff;cursor:pointer;">
+            <i class="ti ti-heart"></i> Wishlist
+          </button>
+          <button onclick="shareBook()" style="flex:1;border:1.5px solid var(--gray3);border-radius:8px;padding:8px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--text2);font-family:'Sarabun',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <i class="ti ti-share"></i> แชร์
+          </button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="product-title" id="product-title">ชื่อหนังสือ</div>
+      <div class="product-author" id="product-author">ผู้แต่ง</div>
+      <div class="product-publisher" id="product-publisher">สำนักพิมพ์</div>
+      <div class="stars">
+        <i class="ti ti-star star-icon"></i><i class="ti ti-star star-icon"></i><i class="ti ti-star star-icon"></i><i class="ti ti-star star-icon"></i><i class="ti ti-star-half star-icon"></i>
+        <span class="rating-count" id="product-rating">4.5 (128 รีวิว)</span>
+      </div>
+      <div class="product-price-block">
+        <div class="product-price-old" id="product-price-old"></div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="product-price-now" id="product-price-now">159 บาท</div>
+          <span class="product-discount" id="product-discount" style="display:none;">-30%</span>
+        </div>
+      </div>
+      <div class="product-meta" id="product-meta"></div>
+      <div class="product-tabs">
+        <div class="product-tab active" onclick="switchTab(this,'desc')">รายละเอียด</div>
+        <div class="product-tab" onclick="switchTab(this,'review')">รีวิว (128)</div>
+        <div class="product-tab" onclick="switchTab(this,'related')">หนังสือที่เกี่ยวข้อง</div>
+      </div>
+      <div id="tab-desc" class="product-desc" id="product-desc-el">
+        กำลังโหลด...
+      </div>
+      <div id="tab-review" style="display:none;">
+        <div class="review-card">
+          <div class="review-user">
+            <div class="review-avatar">น</div>
+            <div><div class="review-name">นารี ด.</div><div class="review-date">2 พ.ค. 2026</div></div>
+            <div style="margin-left:auto;color:#ffc107;"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i></div>
+          </div>
+          <div class="review-text">อ่านแล้วประทับใจมากเลยค่ะ เนื้อเรื่องดึงดูด ตัวละครมีความลึก แนะนำเลย!</div>
+        </div>
+        <div class="review-card">
+          <div class="review-user">
+            <div class="review-avatar" style="background:#1565c0;">ส</div>
+            <div><div class="review-name">สมชาย พ.</div><div class="review-date">28 เม.ย. 2026</div></div>
+            <div style="margin-left:auto;color:#ffc107;"><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star"></i><i class="ti ti-star-half"></i></div>
+          </div>
+          <div class="review-text">เนื้อหาดีมาก อ่านสนุก แต่ตอนจบรู้สึกรีบนิดหน่อย โดยรวมคุ้มค่ามากครับ</div>
+        </div>
+      </div>
+      <div id="tab-related" style="display:none;">
+        <div class="book-grid" id="related-books"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== READER PAGE ===== -->
+<div class="page" id="page-reader">
+<div class="reader-wrapper">
+  <div class="reader-toolbar">
+    <button onclick="goPage('home')" title="กลับ"><i class="ti ti-arrow-left"></i></button>
+    <div class="reader-title" id="reader-title">กำลังอ่าน...</div>
+    <div class="reader-settings">
+      <button onclick="cycleReaderTheme()" title="ธีม" id="theme-btn"><i class="ti ti-sun"></i></button>
+      <button onclick="changeFontSize(-1)" title="ย่อตัวอักษร"><i class="ti ti-letter-case-lower"></i></button>
+      <button onclick="changeFontSize(1)" title="ขยายตัวอักษร"><i class="ti ti-letter-case-upper"></i></button>
+      <button onclick="toggleBookmark()" title="บุ๊กมาร์ก" id="bookmark-btn"><i class="ti ti-bookmark"></i></button>
+      <button onclick="goPage('home')" title="ปิด"><i class="ti ti-x"></i></button>
+    </div>
+  </div>
+  <div class="reader-content" id="reader-content" style="font-size:18px;">
+    <p style="text-align:center;color:var(--text3);margin-bottom:32px;font-size:14px;">บทที่ 1</p>
+    <p>ในคืนที่ฝนโปรยปรายลงมาอย่างไม่หยุดหย่อน ปาณิสา ยืนอยู่หน้าต่างร้านกาแฟเล็กๆ ริมถนน มองออกไปยังแสงไฟที่สะท้อนบนผิวถนนเปียกชื้น ความคิดของเธอล่องลอยไปไกล...</p>
+    <br>
+    <p>เธอไม่แน่ใจว่าชีวิตพาเธอมาถึงจุดนี้ได้อย่างไร จากสาวน้อยที่ฝันใหญ่ มาเป็นคนที่กำลังยืนนับเหรียญในกระเป๋าเพื่อซื้อกาแฟสักแก้ว...</p>
+    <br>
+    <p>"หนูสั่งอะไรดีคะ?" เสียงพนักงานดึงเธอกลับสู่ความเป็นจริง</p>
+    <br>
+    <p>ปาณิสายิ้มบางๆ "อเมริกาโน่เย็นครับ... ขอโทษ ค่ะ" เธอแก้ตัวเองพร้อมกับรู้สึกว่าแม้แต่คำพูดตัวเองก็ยังสับสน</p>
+    <br>
+    <p>ในขณะที่เธอกำลังมองหาที่นั่ง ก็สะดุดตากับชายหนุ่มคนหนึ่งที่กำลังนั่งทำงานอย่างจริงจัง หน้าจอแล็ปท็อปสะท้อนแสงบนใบหน้าของเขา ทำให้ดูลึกลับในแบบที่เธอไม่อาจอธิบายได้...</p>
+    <br>
+    <p style="text-align:center;color:var(--text3);font-size:13px;">- ยังมีต่อ -</p>
+  </div>
+  <div class="reader-nav" id="reader-nav">
+    <button onclick="prevPage()" style="background:none;border:1.5px solid var(--gray3);border-radius:8px;padding:8px 16px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;"><i class="ti ti-arrow-left" style="font-size:14px;"></i> หน้าก่อน</button>
+    <div class="page-indicator" id="page-indicator">หน้า 1 / 248</div>
+    <button onclick="nextPage()" style="background:var(--red);color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;">หน้าถัดไป <i class="ti ti-arrow-right" style="font-size:14px;"></i></button>
+  </div>
+</div>
+</div>
+
+<!-- ===== LIBRARY PAGE ===== -->
+<div class="page" id="page-library">
+<div class="main">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <h2 style="font-size:18px;font-weight:700;">คลังหนังสือของฉัน</h2>
+    <div style="display:flex;gap:8px;">
+      <button onclick="goPage('search')" style="background:var(--red);color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;"><i class="ti ti-plus"></i> หาหนังสือใหม่</button>
+    </div>
+  </div>
+  <div class="library-grid" id="library-grid"></div>
+</div>
+</div>
+
+<!-- ===== PROFILE PAGE ===== -->
+<div class="page" id="page-profile">
+<div class="main">
+  <div class="profile-card">
+    <div class="profile-banner"></div>
+    <div class="profile-body">
+      <div class="profile-avatar">ส</div>
+      <div class="profile-name">สมชาย ใจดี</div>
+      <div class="profile-email">somchai@gmail.com</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">24</div><div class="stat-label">หนังสือที่ซื้อ</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#ffd600;">1,250</div><div class="stat-label">MEB Coin</div></div>
+        <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">Wishlist</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-list">
+    <div class="menu-item" onclick="goPage('library')"><i class="ti ti-books"></i><span class="menu-item-text">คลังหนังสือ</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="goPage('coin')"><i class="ti ti-coin"></i><span class="menu-item-text">MEB Coin & เติมเงิน</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="goPage('wishlist')"><i class="ti ti-heart"></i><span class="menu-item-text">รายการโปรด</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="showToast('ประวัติการซื้อ')"><i class="ti ti-receipt"></i><span class="menu-item-text">ประวัติการซื้อ</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="showToast('ประวัติการอ่าน')"><i class="ti ti-history"></i><span class="menu-item-text">ประวัติการอ่าน</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="showToast('เปิดการตั้งค่าการแจ้งเตือน')"><i class="ti ti-bell"></i><span class="menu-item-text">การแจ้งเตือน</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="showToast('เปิดการตั้งค่าบัญชี')"><i class="ti ti-settings"></i><span class="menu-item-text">ตั้งค่าบัญชี</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="goPage('publisher')"><i class="ti ti-pencil"></i><span class="menu-item-text">นักเขียน / สำนักพิมพ์</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+    <div class="menu-item" onclick="openLoginModal()"><i class="ti ti-logout" style="color:#e53935;"></i><span class="menu-item-text" style="color:#e53935;">ออกจากระบบ</span><i class="ti ti-chevron-right menu-item-arrow"></i></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== COIN PAGE ===== -->
+<div class="page" id="page-coin">
+<div class="main">
+  <div class="breadcrumb"><span onclick="goPage('profile')">บัญชี</span><span class="breadcrumb-sep">/</span><span style="color:var(--text2);">MEB Coin</span></div>
+  <div class="coin-balance">
+    <div style="font-size:14px;opacity:.85;margin-bottom:6px;">ยอด MEB Coin ของคุณ</div>
+    <div class="coin-amount" id="coin-amount">1,250</div>
+    <div class="coin-label">Coin</div>
+  </div>
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">เติม MEB Coin</h3>
+  <div class="coin-packages" id="coin-packages">
+    <div class="coin-pkg" onclick="selectCoinPkg(this,100,35)"><div class="coin-pkg-coins">100</div><div class="coin-pkg-price">35 บาท</div></div>
+    <div class="coin-pkg" onclick="selectCoinPkg(this,250,79)"><div class="coin-pkg-coins">250</div><div class="coin-pkg-price">79 บาท</div><div class="coin-pkg-bonus">+25 Bonus</div></div>
+    <div class="coin-pkg" onclick="selectCoinPkg(this,600,169)"><div class="coin-pkg-coins">600</div><div class="coin-pkg-price">169 บาท</div><div class="coin-pkg-bonus">+100 Bonus</div></div>
+    <div class="coin-pkg" onclick="selectCoinPkg(this,1500,399)"><div class="coin-pkg-coins">1,500</div><div class="coin-pkg-price">399 บาท</div><div class="coin-pkg-bonus">+300 Bonus</div></div>
+  </div>
+  <button class="btn-red" id="coin-buy-btn" onclick="buyCoin()" style="opacity:.5;cursor:not-allowed;">เลือกแพ็กเกจก่อน</button>
+  <div style="margin-top:16px;background:#fff;border-radius:10px;border:0.5px solid var(--gray3);padding:16px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:10px;">ประวัติการใช้ Coin</div>
+    <div style="font-size:13px;color:var(--text3);padding:8px 0;border-bottom:0.5px solid var(--gray3);">ซื้อหนังสือ "ล่องหนในเงา" <span style="float:right;color:var(--red);">-159 Coin</span></div>
+    <div style="font-size:13px;color:var(--text3);padding:8px 0;border-bottom:0.5px solid var(--gray3);">เติม Coin แพ็ก 600 <span style="float:right;color:var(--green);">+700 Coin</span></div>
+    <div style="font-size:13px;color:var(--text3);padding:8px 0;">โบนัสต้อนรับ <span style="float:right;color:var(--green);">+100 Coin</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== WISHLIST PAGE ===== -->
+<div class="page" id="page-wishlist">
+<div class="main">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:16px;">รายการโปรด ❤️</h2>
+  <div class="book-grid" id="grid-wishlist"></div>
+  <div id="wishlist-empty" style="display:none;text-align:center;padding:40px;color:var(--text3);">
+    <i class="ti ti-heart" style="font-size:48px;display:block;margin-bottom:12px;"></i>
+    <div style="font-size:15px;font-weight:600;margin-bottom:8px;">ยังไม่มีหนังสือในรายการโปรด</div>
+    <button class="btn-yellow" style="margin-top:8px;" onclick="goPage('home')">ค้นหาหนังสือ</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== NOTIFICATION PAGE ===== -->
+<div class="page" id="page-notification">
+<div class="main">
+  <h2 style="font-size:18px;font-weight:700;margin-bottom:16px;">การแจ้งเตือน 🔔</h2>
+  <div style="background:#fff;border-radius:10px;border:0.5px solid var(--gray3);padding:0 16px;">
+    <div class="notif-item">
+      <div class="notif-icon red"><i class="ti ti-tag"></i></div>
+      <div class="notif-text">
+        <div class="notif-title">Flash Sale! ลด 50% วันนี้เท่านั้น</div>
+        <div class="notif-desc">หนังสือกว่า 200 เล่ม ลดราคาพิเศษ 1 วันเท่านั้น</div>
+        <div class="notif-time">1 ชั่วโมงที่แล้ว</div>
+      </div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon green"><i class="ti ti-book"></i></div>
+      <div class="notif-text">
+        <div class="notif-title">ตอนใหม่! "รักสลับโลก" ตอนที่ 48</div>
+        <div class="notif-desc">นักเขียน พิมพ์ใจ ขอบฟ้า ได้อัปโหลดตอนใหม่แล้ว</div>
+        <div class="notif-time">3 ชั่วโมงที่แล้ว</div>
+      </div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon purple"><i class="ti ti-coin"></i></div>
+      <div class="notif-text">
+        <div class="notif-title">ได้รับ 50 MEB Coin!</div>
+        <div class="notif-desc">โบนัสจากการซื้อครบ 500 บาทในเดือนนี้</div>
+        <div class="notif-time">เมื่อวาน</div>
+      </div>
+      <div class="notif-dot"></div>
+    </div>
+    <div class="notif-item" style="opacity:.6;">
+      <div class="notif-icon" style="background:var(--gray2);color:var(--text3);"><i class="ti ti-check"></i></div>
+      <div class="notif-text">
+        <div class="notif-title">การซื้อสำเร็จ - "ล่องหนในเงา"</div>
+        <div class="notif-desc">หนังสือได้ถูกเพิ่มเข้าคลังของคุณแล้ว</div>
+        <div class="notif-time">3 วันที่แล้ว</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== PUBLISHER DASHBOARD ===== -->
+<div class="page" id="page-publisher">
+<div class="main">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <h2 style="font-size:18px;font-weight:700;">Publisher Dashboard 📊</h2>
+    <button onclick="showToast('เปิดหน้าอัปโหลดหนังสือ')" style="background:var(--red);color:#fff;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:700;"><i class="ti ti-upload"></i> อัปโหลดหนังสือ</button>
+  </div>
+  <div class="dash-stats">
+    <div class="dash-stat"><div class="dash-stat-label">ยอดขายเดือนนี้</div><div class="dash-stat-val">฿12,480</div><div class="dash-stat-sub">↑ 18% จากเดือนที่แล้ว</div></div>
+    <div class="dash-stat"><div class="dash-stat-label">หนังสือทั้งหมด</div><div class="dash-stat-val">7</div><div class="dash-stat-sub">2 เล่มรอตรวจสอบ</div></div>
+    <div class="dash-stat"><div class="dash-stat-label">ผู้อ่านทั้งหมด</div><div class="dash-stat-val">3,241</div><div class="dash-stat-sub">↑ 24 คนใหม่วันนี้</div></div>
+    <div class="dash-stat"><div class="dash-stat-label">คะแนนเฉลี่ย</div><div class="dash-stat-val">4.6 ⭐</div><div class="dash-stat-sub">จาก 89 รีวิว</div></div>
+  </div>
+  <h3 style="font-size:15px;font-weight:700;margin-bottom:12px;">หนังสือของฉัน</h3>
+  <div id="publisher-books"></div>
+  <div style="background:#fff;border-radius:10px;border:0.5px solid var(--gray3);padding:16px;margin-top:16px;">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;">ถอนเงิน</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div><div style="font-size:13px;color:var(--text3);">ยอดถอนได้</div><div style="font-size:22px;font-weight:700;color:var(--green);">฿9,360</div></div>
+      <button onclick="showToast('กำลังดำเนินการถอนเงิน...','success')" style="background:var(--green);color:#fff;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:14px;font-weight:700;">ถอนเงิน</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2>เข้าสู่ระบบ</h2>
+      <button class="modal-close" onclick="closeLoginModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <button class="social-btn" onclick="socialLogin('Facebook')"><div class="icon fb-icon">f</div>เข้าสู่ระบบด้วย Facebook</button>
+      <button class="social-btn" onclick="socialLogin('Google')"><div class="icon google-icon"><i class="ti ti-brand-google" style="font-size:14px;color:#ea4335;"></i></div>เข้าสู่ระบบด้วย Google</button>
+      <button class="social-btn" onclick="socialLogin('LINE')"><div class="icon line-icon" style="font-size:12px;font-weight:700;">L</div>เข้าสู่ระบบด้วย LINE</button>
+      <button class="social-btn" onclick="socialLogin('Apple')"><div class="icon apple-icon"><i class="ti ti-brand-apple" style="font-size:14px;"></i></div>เข้าสู่ระบบด้วย Apple</button>
+      <div class="divider">หรือเข้าสู่ระบบด้วยอีเมล</div>
+      <div class="form-group"><label>อีเมล</label><input type="email" placeholder="กรอกอีเมลของคุณ"></div>
+      <div class="form-group"><label>รหัสผ่าน</label><input type="password" placeholder="กรอกรหัสผ่าน"></div>
+      <button class="btn-red" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <div class="modal-footer-link">ยังไม่มีบัญชี? <a onclick="switchToRegister()">สมัครสมาชิก</a> · <a>ลืมรหัสผ่าน?</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CART MODAL ===== -->
+<div class="modal-overlay" id="cart-modal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-hdr">
+      <h2>ตะกร้าสินค้า 🛒</h2>
+      <button class="modal-close" onclick="closeCartModal()">×</button>
+    </div>
+    <div class="modal-body" style="max-height:70vh;overflow-y:auto;">
+      <div id="cart-items-list"></div>
+      <div id="cart-empty" style="text-align:center;padding:30px;color:var(--text3);display:none;">
+        <i class="ti ti-shopping-cart" style="font-size:48px;display:block;margin-bottom:12px;"></i>
+        <div>ตะกร้าว่างเปล่า</div>
+        <button class="btn-red" style="margin-top:16px;max-width:200px;" onclick="closeCartModal();goPage('home')">เลือกหนังสือ</button>
+      </div>
+      <div id="cart-footer" style="display:none;">
+        <div style="margin:12px 0;padding:12px;background:var(--gray);border-radius:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);margin-bottom:6px;"><span>ราคาสินค้า</span><span id="cart-subtotal">0 บาท</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text3);margin-bottom:6px;"><span>ส่วนลด Coin</span><span style="color:var(--green);">-0 บาท</span></div>
+          <div class="cart-total"><span>ยอดรวม</span><span id="cart-grand-total" style="color:var(--red);">0 บาท</span></div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <input type="text" placeholder="กรอก Coupon Code" style="flex:1;height:40px;border:1.5px solid var(--gray3);border-radius:8px;padding:0 12px;font-size:13px;font-family:'Sarabun',sans-serif;outline:none;">
+          <button onclick="showToast('ใช้ Coupon สำเร็จ! ลด 10%','success')" style="background:var(--gray3);border:none;border-radius:8px;padding:0 16px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;">ใช้</button>
+        </div>
+        <button class="btn-red" style="margin-top:12px;" onclick="checkout()">ชำระเงิน</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- BOTTOM TAB (mobile-style) -->
+<div class="tab-bar">
+  <button class="tab-item active" id="tab-home" onclick="tabClick('home',this)"><i class="ti ti-home"></i><span>หน้าแรก</span></button>
+  <button class="tab-item" id="tab-search" onclick="tabClick('search',this)"><i class="ti ti-search"></i><span>ค้นหา</span></button>
+  <button class="tab-item" id="tab-library" onclick="tabClick('library',this)"><i class="ti ti-books"></i><span>คลัง</span></button>
+  <button class="tab-item" id="tab-notification" onclick="tabClick('notification',this)"><i class="ti ti-bell"></i><span>แจ้งเตือน</span></button>
+  <button class="tab-item" id="tab-profile" onclick="tabClick('profile',this)"><i class="ti ti-user"></i><span>บัญชี</span></button>
+</div>
+
+<script>
+const COLORS=['#b71c1c','#1a237e','#004d40','#4a148c','#e65100','#1b5e20','#880e4f','#01579b','#33691e','#4e342e','#37474f','#f57f17'];
+const BOOKS=[
+  {id:1,title:'ล่องหนในเงา',author:'นิราศ ณ ใจกลาง',pub:'สนพ.ดวงดาว',price:159,oldPrice:229,desc:'นักสืบหนุ่มที่ใช้ชีวิตอยู่ในเงามืดของเมือง ต้องเผชิญกับคดีปริศนาที่พัวพันกับอดีตของตนเอง เรื่องราวที่เต็มไปด้วยการพลิกผันและความตึงเครียด',badge:'hot',cat:'สืบสวน',col:0,pages:312,chapters:24},
+  {id:2,title:'รักสลับโลก',author:'พิมพ์ใจ ขอบฟ้า',pub:'สนพ.มิตรไมตรี',price:199,desc:'เมื่อสองโลกชนกัน ความรักจะแข็งแกร่งพอที่จะฝ่าฟันทุกอุปสรรคหรือไม่ นิยายแฟนตาซีโรแมนติกที่จะพาคุณหลุดโลก',badge:'hot',cat:'นิยายรัก',col:1,pages:448,chapters:38},
+  {id:3,title:'นักสืบเงา',author:'กรวิก ตะวันตก',pub:'สนพ.ขอบฟ้า',price:129,desc:'ผู้หญิงธรรมดาที่ไม่ได้ตั้งใจจะเป็นนักสืบ แต่ชะตาชีวิตกลับพาเธอเข้าไปพัวพันกับคดีฆาตกรรมที่ซับซ้อนที่สุดในประวัติศาสตร์',badge:'new',cat:'สืบสวน',col:2,pages:280,chapters:20},
+  {id:4,title:'แสงจันทร์ลา',author:'ปาริชาต ฝัน',pub:'สนพ.รุ่งอรุณ',price:179,oldPrice:249,desc:'เรื่องราวความรักสุดโรแมนติกระหว่างสองหัวใจที่ต่างกันราวฟ้ากับดิน แต่กลับดึงดูดกันราวแม่เหล็ก',badge:'hot',cat:'นิยายรัก',col:3,pages:392,chapters:32},
+  {id:5,title:'จักรวาลใจ',author:'ธีรพงษ์ แสง',pub:'สนพ.อิสระ',price:219,desc:'ไซไฟสุดตื่นเต้นเกี่ยวกับมนุษย์กลุ่มสุดท้ายที่ต้องค้นหาบ้านใหม่ท่ามกลางกาแล็กซีที่กว้างใหญ่',badge:'hot',cat:'แฟนตาซี',col:4,pages:520,chapters:42},
+  {id:6,title:'คืนนี้ฝัน',author:'สุดา ธาร',pub:'สนพ.ดาวเรือง',price:99,oldPrice:149,desc:'กวีนิพนธ์สุดงามที่จะพาคุณล่องลอยไปในโลกแห่งความฝันและจินตนาการ',badge:'sale',cat:'บทกวี',col:5,pages:156,chapters:0},
+  {id:7,title:'ปลายฟ้า',author:'อนงค์ ลม',pub:'สนพ.ดวงดาว',price:149,desc:'การผจญภัยสุดระทึกข้ามทวีปของหญิงสาวที่ต้องการตามหาตัวตนของตัวเอง',badge:'hot',cat:'ท่องเที่ยว',col:6,pages:336,chapters:28},
+  {id:8,title:'เส้นขอบ',author:'กาญจน์ ดาว',pub:'สนพ.อินทนิล',price:189,desc:'ทริลเลอร์ทางจิตวิทยาที่จะทำให้คุณตั้งคำถามกับความเป็นจริง เส้นแบ่งระหว่างจริงและเท็จเริ่มเลือน',badge:'new',cat:'สืบสวน',col:7,pages:368,chapters:30},
+  {id:9,title:'หัวใจสุดขอบ',author:'ลดาวัลย์ พร',pub:'สนพ.ใบโพธิ์',price:139,desc:'รักโรแมนติกที่ซ่อนอยู่ในเรื่องราวของสองครอบครัวที่เป็นศัตรูกันมาหลายชั่วอายุคน',badge:'new',cat:'นิยายรัก',col:8,pages:402,chapters:34},
+  {id:10,title:'โลกสีชมพู',author:'เมฆา ลิขิต',pub:'สนพ.รุ่งอรุณ',price:119,desc:'การ์ตูนน่ารักที่เล่าเรื่องราวของเด็กหญิงและเพื่อนสัตว์ประหลาดในโลกแห่งจินตนาการ',badge:'new',cat:'การ์ตูน',col:9,pages:220,chapters:15},
+  {id:11,title:'สงครามใจ',author:'ปิยะ วิชัย',pub:'สนพ.แม่น้ำ',price:169,desc:'นิยายอิงประวัติศาสตร์สงครามที่เล่าผ่านมุมมองของทหารธรรมดาคนหนึ่ง ความรัก ความสูญเสีย และความหวัง',badge:'new',cat:'ประวัติศาสตร์',col:10,pages:480,chapters:40},
+  {id:12,title:'ดาวนำทาง',author:'ณัฐ ภิรมย์',pub:'สนพ.อิสระ',price:199,desc:'ไซไฟแฟนตาซีเกี่ยวกับนักสำรวจอวกาศที่ค้นพบอารยธรรมโบราณบนดาวเคราะห์ลึกลับ',badge:'new',cat:'แฟนตาซี',col:11,pages:444,chapters:36},
+  {id:13,title:'เริ่มต้นใหม่',author:'กาญจนา ใส',pub:'สนพ.ดาวเรือง',price:0,desc:'เรื่องราวสร้างแรงบันดาลใจของคนที่ล้มแล้วลุกขึ้นใหม่ ฟรีสำหรับสมาชิกใหม่',badge:'free',cat:'พัฒนาตนเอง',col:0,pages:180,chapters:12},
+  {id:14,title:'ฝันที่ฉันฝัน',author:'ทิพย์ ฟ้า',pub:'สนพ.รุ่งอรุณ',price:0,desc:'บทกวีและเรื่องสั้นสุดงามจากนักเขียนหน้าใหม่ที่พร้อมให้คุณอ่านฟรี',badge:'free',cat:'บทกวี',col:1,pages:120,chapters:0},
+  {id:15,title:'เส้นทางชีวิต',author:'ปาล์ม ดี',pub:'สนพ.อินทนิล',price:0,desc:'คู่มือการใช้ชีวิตสำหรับคนรุ่นใหม่ในโลกที่เปลี่ยนแปลงรวดเร็ว',badge:'free',cat:'พัฒนาตนเอง',col:2,pages:200,chapters:16},
+  {id:16,title:'ดอกไม้กลาง',author:'นลิน สาย',pub:'สนพ.ดวงดาว',price:0,desc:'นิทานสำหรับเด็กและผู้ใหญ่ที่ยังมีหัวใจเด็กอยู่ สอนเรื่องความกล้าหาญและมิตรภาพ',badge:'free',cat:'หนังสือเด็ก',col:3,pages:96,chapters:8},
+];
+
+let cart=[],wishlist=[],currentBook=null,readerPage=1,coinBalance=1250,selectedCoinPkg=null,readerTheme='light',readerFontSize=18,bookmarkSet=false;
+const libBooks=[
+  {id:1,title:'ล่องหนในเงา',progress:65,col:0},
+  {id:2,title:'รักสลับโลก',progress:23,col:1},
+  {id:4,title:'แสงจันทร์ลา',progress:100,col:3},
+  {id:5,title:'จักรวาลใจ',progress:8,col:4},
+];
+const pubBooks=[
+  {title:'เงาของจิตใจ',sales:342,revenue:54438,rating:4.7,col:5},
+  {title:'ข้ามโลก ข้ามใจ',sales:218,revenue:34662,rating:4.5,col:8},
+  {title:'ความลับ',sales:89,revenue:14160,rating:4.3,col:11},
+];
+
+function makeCover(col,h='100%'){
+  return `background:${COLORS[col%COLORS.length]};width:100%;height:${h};`;
+}
+
+function renderBooks(containerId,books){
+  const el=document.getElementById(containerId);
+  if(!el)return;
+  el.innerHTML=books.map(b=>`
+  <div class="book-card" onclick="openBook(${b.id})">
+    <div class="book-cover" style="position:relative;">
+      <div class="book-cover-inner" style="${makeCover(b.col,'100%')};position:absolute;inset:0;">
+        <span class="book-badge badge-${b.badge}">${{hot:'HOT',new:'NEW',free:'FREE',sale:'SALE'}[b.badge]}</span>
+      </div>
+      <div style="padding-top:140%;"></div>
+      <button class="wishlist-btn ${wishlist.includes(b.id)?'active':''}" style="position:absolute;top:6px;left:6px;background:rgba(255,255,255,.85);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;" onclick="event.stopPropagation();toggleWishlist(${b.id},this)"><i class="ti ti-heart" style="font-size:15px;"></i></button>
+    </div>
+    <div class="book-info">
+      <div class="book-title">${b.title}</div>
+      <div class="book-author">${b.author}</div>
+      ${b.oldPrice?`<div class="book-price strike">${b.oldPrice} บาท</div>`:''}
+      <div class="book-price ${b.price===0?'free':''}">${b.price===0?'ฟรี':b.price+' บาท'}</div>
+    </div>
+  </div>`).join('');
+}
+
+function renderLibrary(){
+  const el=document.getElementById('library-grid');
+  if(!el)return;
+  el.innerHTML=libBooks.map(b=>`
+  <div class="lib-book">
+    <div class="lib-cover" style="position:relative;"><div style="${makeCover(b.col,'100%')};position:absolute;inset:0;border-radius:8px 8px 0 0;"></div><div style="padding-top:133%;"></div></div>
+    <div class="lib-progress"><div class="lib-progress-bar" style="width:${b.progress}%"></div></div>
+    <div class="lib-info">
+      <div class="lib-title">${b.title}</div>
+      <div class="lib-percent">${b.progress===100?'✅ อ่านครบแล้ว':'อ่านไปแล้ว '+b.progress+'%'}</div>
+    </div>
+    <button class="lib-continue" onclick="openReader(${b.id})">${b.progress===100?'อ่านอีกครั้ง':'อ่านต่อ'}</button>
+  </div>`).join('');
+}
+
+function renderPublisherBooks(){
+  const el=document.getElementById('publisher-books');
+  if(!el)return;
+  el.innerHTML=pubBooks.map(b=>`
+  <div class="dash-book-row">
+    <div class="dash-book-cover" style="${makeCover(b.col,'56px')};border-radius:4px;"></div>
+    <div class="dash-book-info">
+      <div class="dash-book-title">${b.title}</div>
+      <div class="dash-book-stats">ขายแล้ว ${b.sales} เล่ม · ⭐ ${b.rating}</div>
+    </div>
+    <div class="dash-book-revenue">฿${b.revenue.toLocaleString()}</div>
+  </div>`).join('');
+}
+
+function renderWishlist(){
+  const wBooks=BOOKS.filter(b=>wishlist.includes(b.id));
+  const grid=document.getElementById('grid-wishlist');
+  const empty=document.getElementById('wishlist-empty');
+  if(wBooks.length===0){grid.innerHTML='';empty.style.display='block';}
+  else{empty.style.display='none';renderBooks('grid-wishlist',wBooks);}
+}
+
+function initHome(){
+  renderBooks('grid-bestseller',BOOKS.slice(0,8));
+  renderBooks('grid-new',BOOKS.slice(8,16));
+  renderBooks('grid-free',BOOKS.filter(b=>b.price===0));
+  renderBooks('grid-hof',[...BOOKS].sort(()=>Math.random()-.5).slice(0,8));
+  renderBooks('grid-search',BOOKS);
+}
+
+function openBook(id){
+  const b=BOOKS.find(x=>x.id===id);if(!b)return;
+  currentBook=b;
+  document.getElementById('product-title').textContent=b.title;
+  document.getElementById('product-author').textContent=b.author;
+  document.getElementById('product-publisher').textContent=b.pub;
+  document.getElementById('breadcrumb-title').textContent=b.title;
+  document.getElementById('tab-desc').textContent=b.desc;
+  const pnow=document.getElementById('product-price-now');
+  const pold=document.getElementById('product-price-old');
+  const pdis=document.getElementById('product-discount');
+  pnow.textContent=b.price===0?'ฟรี':b.price+' บาท';
+  if(b.oldPrice){pold.textContent=b.oldPrice+' บาท';pdis.style.display='inline';pdis.textContent='-'+Math.round((1-b.price/b.oldPrice)*100)+'%';}
+  else{pold.textContent='';pdis.style.display='none';}
+  const cover=document.getElementById('product-cover-el');
+  cover.style.cssText=`${makeCover(b.col,'auto')};aspect-ratio:2/3;border-radius:10px;`;
+  document.getElementById('product-meta').innerHTML=[
+    b.cat,b.pages?b.pages+' หน้า':'',b.chapters?b.chapters+' ตอน':'',b.badge==='free'?'ฟรี':''
+  ].filter(Boolean).map(t=>`<span class="meta-tag">${t}</span>`).join('');
+  renderBooks('related-books',BOOKS.filter(x=>x.id!==id&&x.cat===b.cat).slice(0,4));
+  const wb=document.getElementById('product-wishlist-btn');
+  wb.classList.toggle('active',wishlist.includes(id));
+  switchTab(document.querySelector('.product-tab'),null,true);
+  goPage('product');
+}
+
+function switchTab(el,id,reset){
+  if(reset){
+    document.querySelectorAll('.product-tab').forEach((t,i)=>{t.classList.toggle('active',i===0);});
+    document.getElementById('tab-desc').style.display='block';
+    document.getElementById('tab-review').style.display='none';
+    document.getElementById('tab-related').style.display='none';
+    return;
+  }
+  document.querySelectorAll('.product-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['desc','review','related'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===id?'block':'none';});
+}
+
+function openReader(id){
+  const b=BOOKS.find(x=>x.id===id)||currentBook;
+  if(!b)return;
+  document.getElementById('reader-title').textContent=b.title;
+  readerPage=1;
+  document.getElementById('page-indicator').textContent='หน้า 1 / '+b.pages;
+  goPage('reader');
+}
+
+function readSample(){if(currentBook)openReader(currentBook.id);}
+
+function buyBook(){
+  if(!currentBook)return;
+  if(currentBook.price===0){showToast('เพิ่ม "'+currentBook.title+'" เข้าคลังแล้ว ✅','success');return;}
+  if(coinBalance>=currentBook.price){
+    coinBalance-=currentBook.price;
+    document.getElementById('coin-amount').textContent=coinBalance.toLocaleString();
+    showToast('ซื้อ "'+currentBook.title+'" สำเร็จ! 🎉','success');
+  }else{
+    showToast('Coin ไม่พอ กรุณาเติม Coin','warning');
+    setTimeout(()=>goPage('coin'),1500);
+  }
+}
+
+function addToCartFromProduct(){
+  if(!currentBook)return;
+  addToCart(currentBook.id);
+}
+
+function addToCart(id){
+  const b=BOOKS.find(x=>x.id===id);
+  if(!b)return;
+  if(b.price===0){showToast('"'+b.title+'" เพิ่มเข้าคลังแล้ว (ฟรี) ✅','success');return;}
+  if(cart.find(c=>c.id===id)){showToast('หนังสือนี้อยู่ในตะกร้าแล้ว');return;}
+  cart.push({...b});
+  updateCartBadge();
+  showToast('เพิ่ม "'+b.title+'" ลงตะกร้าแล้ว 🛒','success');
+}
+
+function updateCartBadge(){
+  document.getElementById('cart-badge').textContent=cart.length;
+}
+
+function openCartModal(){
+  renderCart();
+  document.getElementById('cart-modal').classList.add('open');
+}
+
+function closeCartModal(){document.getElementById('cart-modal').classList.remove('open');}
+
+function renderCart(){
+  const list=document.getElementById('cart-items-list');
+  const empty=document.getElementById('cart-empty');
+  const footer=document.getElementById('cart-footer');
+  if(cart.length===0){list.innerHTML='';empty.style.display='block';footer.style.display='none';return;}
+  empty.style.display='none';footer.style.display='block';
+  list.innerHTML=cart.map(b=>`
+  <div class="cart-item">
+    <div class="cart-cover" style="${makeCover(b.col,'72px')};border-radius:6px;"></div>
+    <div class="cart-info">
+      <div class="cart-title">${b.title}</div>
+      <div class="cart-author">${b.author}</div>
+      <div class="cart-price">${b.price} บาท</div>
+    </div>
+    <button class="cart-remove" onclick="removeFromCart(${b.id})"><i class="ti ti-trash"></i></button>
+  </div>`).join('');
+  const total=cart.reduce((s,b)=>s+b.price,0);
+  document.getElementById('cart-subtotal').textContent=total+' บาท';
+  document.getElementById('cart-grand-total').textContent=total+' บาท';
+}
+
+function removeFromCart(id){
+  cart=cart.filter(b=>b.id!==id);
+  updateCartBadge();
+  renderCart();
+  showToast('นำออกจากตะกร้าแล้ว');
+}
+
+function checkout(){
+  const total=cart.reduce((s,b)=>s+b.price,0);
+  if(coinBalance>=total){
+    coinBalance-=total;
+    document.getElementById('coin-amount').textContent=coinBalance.toLocaleString();
+    cart=[];
+    updateCartBadge();
+    closeCartModal();
+    showToast('ชำระเงินสำเร็จ! ขอบคุณที่ใช้บริการ 🎉','success');
+  }else{
+    showToast('Coin ไม่พอ! กรุณาเติม Coin ก่อน','warning');
+    closeCartModal();
+    setTimeout(()=>goPage('coin'),1000);
+  }
+}
+
+function toggleWishlist(id,btn){
+  const idx=wishlist.indexOf(id);
+  if(idx>=0){wishlist.splice(idx,1);btn.classList.remove('active');showToast('นำออกจาก Wishlist แล้ว');}
+  else{wishlist.push(id);btn.classList.add('active');showToast('เพิ่มเข้า Wishlist แล้ว ❤️','success');}
+  if(document.getElementById('page-wishlist').classList.contains('active'))renderWishlist();
+}
+
+function toggleProductWishlist(btn){
+  if(!currentBook)return;
+  const id=currentBook.id;
+  const idx=wishlist.indexOf(id);
+  if(idx>=0){wishlist.splice(idx,1);btn.classList.remove('active');showToast('นำออกจาก Wishlist แล้ว');}
+  else{wishlist.push(id);btn.classList.add('active');showToast('เพิ่มเข้า Wishlist แล้ว ❤️','success');}
+}
+
+function toggleBookmark(){
+  bookmarkSet=!bookmarkSet;
+  const btn=document.getElementById('bookmark-btn');
+  if(bookmarkSet){btn.style.color='#ffd600';showToast('บุ๊กมาร์กหน้านี้แล้ว 🔖','success');}
+  else{btn.style.color='#ccc';showToast('ยกเลิกบุ๊กมาร์ก');}
+}
+
+function nextPage(){
+  if(!currentBook)return;
+  readerPage=Math.min(readerPage+1,currentBook.pages);
+  document.getElementById('page-indicator').textContent='หน้า '+readerPage+' / '+currentBook.pages;
+  showToast('หน้า '+readerPage);
+}
+
+function prevPage(){
+  readerPage=Math.max(readerPage-1,1);
+  if(currentBook)document.getElementById('page-indicator').textContent='หน้า '+readerPage+' / '+currentBook.pages;
+  showToast('หน้า '+readerPage);
+}
+
+const themes=['light','dark','sepia'];
+let themeIdx=0;
+function cycleReaderTheme(){
+  themeIdx=(themeIdx+1)%themes.length;
+  readerTheme=themes[themeIdx];
+  const content=document.getElementById('reader-content');
+  const nav=document.getElementById('reader-nav');
+  content.className='reader-content '+readerTheme;
+  content.style.fontSize=readerFontSize+'px';
+  nav.className='reader-nav '+(readerTheme==='dark'?'dark':'');
+  const icons={light:'ti-sun',dark:'ti-moon',sepia:'ti-coffee'};
+  document.getElementById('theme-btn').innerHTML='<i class="ti '+icons[readerTheme]+'"></i>';
+  showToast('ธีม: '+{light:'สว่าง',dark:'มืด',sepia:'ซีเปีย'}[readerTheme]);
+}
+
+function changeFontSize(d){
+  readerFontSize=Math.max(14,Math.min(28,readerFontSize+d*2));
+  document.getElementById('reader-content').style.fontSize=readerFontSize+'px';
+}
+
+function selectCoinPkg(el,coins,price){
+  document.querySelectorAll('.coin-pkg').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedCoinPkg={coins,price};
+  const btn=document.getElementById('coin-buy-btn');
+  btn.textContent='เติม '+coins+' Coin — '+price+' บาท';
+  btn.style.opacity='1';btn.style.cursor='pointer';
+}
+
+function buyCoin(){
+  if(!selectedCoinPkg)return;
+  coinBalance+=selectedCoinPkg.coins;
+  document.getElementById('coin-amount').textContent=coinBalance.toLocaleString();
+  showToast('เติม '+selectedCoinPkg.coins+' Coin สำเร็จ! 🎉','success');
+  selectedCoinPkg=null;
+  document.querySelectorAll('.coin-pkg').forEach(p=>p.classList.remove('selected'));
+  const btn=document.getElementById('coin-buy-btn');
+  btn.textContent='เลือกแพ็กเกจก่อน';btn.style.opacity='.5';btn.style.cursor='not-allowed';
+}
+
+function socialLogin(provider){
+  closeLoginModal();
+  showToast('เข้าสู่ระบบด้วย '+provider+' สำเร็จ ✅','success');
+}
+
+function doLogin(){
+  closeLoginModal();
+  showToast('เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับกลับมา 👋','success');
+}
+
+function switchToRegister(){showToast('เปิดหน้าสมัครสมาชิก');}
+
+function shareBook(){showToast('คัดลอกลิงก์แล้ว 🔗','success');}
+
+function filterCat(el,cat){
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const filtered=cat==='ทั้งหมด'?BOOKS:BOOKS.filter(b=>b.cat===cat);
+  renderBooks('grid-bestseller',filtered.length?filtered:BOOKS.slice(0,8));
+}
+
+function doSearch(){
+  const q=document.getElementById('search-input').value.trim();
+  if(q){document.getElementById('search-page-input').value=q;liveSearch(q);}
+  goPage('search');
+  document.querySelectorAll('.nav a').forEach((a,i)=>{a.classList.toggle('active',i===999);});
+  updateTabActive('search');
+}
+
+function handleSearch(e){if(e.key==='Enter')doSearch();}
+
+function liveSearch(q){
+  const filtered=q?BOOKS.filter(b=>b.title.includes(q)||b.author.includes(q)||b.cat.includes(q)):BOOKS;
+  renderBooks('grid-search',filtered);
+  document.getElementById('result-count').textContent='พบ '+filtered.length+' รายการ';
+}
+
+function clearSearch(){
+  document.getElementById('search-page-input').value='';
+  renderBooks('grid-search',BOOKS);
+  document.getElementById('result-count').textContent='พบ '+BOOKS.length+' รายการ';
+}
+
+function updatePriceFilter(v){
+  document.getElementById('price-display').textContent=v;
+  applyFilters();
+}
+
+function applyFilters(){
+  const maxPrice=parseInt(document.getElementById('price-range').value);
+  const freeOnly=document.getElementById('f-free').checked;
+  let filtered=BOOKS.filter(b=>b.price<=maxPrice);
+  if(freeOnly)filtered=filtered.filter(b=>b.price===0);
+  renderBooks('grid-search',filtered);
+  document.getElementById('result-count').textContent='พบ '+filtered.length+' รายการ';
+}
+
+function showToast(msg,type=''){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');
+  t.className='toast '+(type||'');
+  t.innerHTML='<i class="ti ti-'+({success:'check',warning:'alert-triangle','':'info-circle'}[type]||'info-circle')+'"></i>'+msg;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(60px)';t.style.transition='.3s';setTimeout(()=>t.remove(),300);},3000);
+}
+
+function openLoginModal(){document.getElementById('login-modal').classList.add('open');}
+function closeLoginModal(){document.getElementById('login-modal').classList.remove('open');}
+document.getElementById('login-modal').addEventListener('click',function(e){if(e.target===this)closeLoginModal();});
+document.getElementById('cart-modal').addEventListener('click',function(e){if(e.target===this)closeCartModal();});
+
+function goPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+name);
+  if(el){el.classList.add('active');window.scrollTo(0,0);}
+  updateTabActive(name);
+  if(name==='library')renderLibrary();
+  if(name==='wishlist')renderWishlist();
+  if(name==='publisher')renderPublisherBooks();
+}
+
+function updateTabActive(name){
+  document.querySelectorAll('.tab-item').forEach(t=>{
+    t.classList.remove('active');
+    if(t.id==='tab-'+name)t.classList.add('active');
+  });
+}
+
+function navClick(el,target){
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  const pageName=target.split('?')[0];
+  const query=target.includes('?')?target.split('?')[1]:'';
+  goPage(pageName);
+  if(query&&pageName==='search'){
+    const q=query.replace('q=','');
+    const labels={bestseller:'ขายดี',new:'มาใหม่',promotion:'โปรโมชัน',free:'ฟรี',novel:'นิยาย',cartoon:'การ์ตูน',textbook:'หนังสือเรียน',magazine:'นิตยสาร'};
+    document.getElementById('search-page-input').value=labels[q]||q;
+    liveSearch(labels[q]||q);
+  }
+}
+
+function tabClick(name,el){
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  goPage(name);
+  document.querySelectorAll('.nav a').forEach((a,i)=>{
+    a.classList.toggle('active',i===0&&name==='home');
+  });
+}
+
+initHome();
+</script>
+</body>
+</html>
